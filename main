@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+
+import os
+import sys
+from converter import convert
+
+text_input = ""
+text_output = ""
+
+if len(sys.argv) >= 3:
+	text_input = sys.argv[1]
+	text_output = sys.argv[2]
+
+if os.path.isfile(text_input):
+	file = open(text_input, "r")
+	result = []
+	size = 0
+
+	for line in file:
+		size += 1
+	file.seek(0)
+
+	progress = 0
+	show = 0
+	for line in file:
+		show += 1
+		progress += 1
+		new_line = convert(line)
+		result.append(new_line)
+		if new_line != line:
+			print("- " + line.strip() + "\n+ " + new_line.strip())
+			print("Progresso: " + str(round((progress / size) * 100)) + "%\n\n")
+			show = 0
+		if show == 50:
+			print("Progresso: " + str(round((progress / size) * 100)) + "%\n\n")
+			show = 0
+
+	new_file = open(text_output, "w")
+	new_file.writelines(result)
+	new_file.close()
+	file.close()
+else:
+	print("Ficheiro não foi encontrado")

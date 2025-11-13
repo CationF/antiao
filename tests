@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+
+# Suite de testes unitários para o conversor
+# Se todos os testes passarem o módulo principal do programa está a funcionar
+
+import converter
+from comparer import compare
+
+compare("Text vazio", "", converter.convert(""))
+compare("Uma palavra", "acção", converter.convert("ação"))
+compare("Múltiplas palavras", "editar uma acção de grande actividade", converter.convert("editar uma ação de grande atividade"))
+compare("Plurais", "acções dos directores e dos accionistas", converter.convert("ações dos diretores e dos acionistas"))
+compare("Limítes (\\b) em Regex", "uma situação de acção elevada", converter.convert("uma situação de ação elevada"))
+compare("Meses maiúsculos", "o mês de Julho é bastante quente", converter.convert("o mês de julho é bastante quente"))
+compare("Primeira letra maiúscula", "Actividade em Directo", converter.convert("Atividade em Direto"))
+compare("Género feminino", "actriz e directora afectiva", converter.convert("atriz e diretora afetiva"))
+compare("Plurais femininos", "directoras efectivas", converter.convert("diretoras efetivas"))
+compare("Ignorar CAPSLOCK", "AÇÃO", converter.convert("AÇÃO"))
+
+converter.exceptions = ["fim de semana"]
+compare("Ignorar excepções", "bom fim de semana!", converter.convert("bom fim de semana!"))
